@@ -195,7 +195,7 @@ class GenericAPIAdapter(LLMInterface):
                             "content": f"""{text_input}""",
                         },
                     ],
-                    max_retries=self.MAX_RETRIES,
+                    max_retries=5,  # bumped retry budget for flaky upstream
                     api_key=self.api_key,
                     api_base=self.endpoint,
                     response_model=response_model,
